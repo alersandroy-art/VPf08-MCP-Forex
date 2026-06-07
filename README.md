@@ -113,6 +113,8 @@ python bot.py
 | `find_currency_pair_by_id` | Поиск одной пары по числовому `id` |
 | `add_currency_pair` | Добавить новую пару |
 | `calculate` | Безопасный калькулятор (AST, без `eval`) |
+| `get_pairs_by_popularity` | Топ-N / фильтр по уровню востребованности (very_high → low) |
+| `get_exchange_rate` | Справочный курс пары (open.er-api.com, без API-ключа) |
 
 Промпт бота загружается из **`F_prompt.md`** в корне проекта.
 
@@ -139,6 +141,8 @@ LOG_LEVEL=DEBUG
 - «найди пары с JPY»
 - «добавь валютную пару USD/TRY exotic доллар к турецкой лире»
 - «посчитай 25 * (7 + 3)»
+- «покажи top 10 валютных пар по востребованности»
+- «курс EUR/USD»
 
 ## Архитектура
 
@@ -177,6 +181,24 @@ python scripts/verify.py
 | `OLLAMA_MODEL` | Модель Ollama | `qwen3:14b` |
 | `MCP_SERVER_URL` | URL MCP сервера | `http://localhost:8000` |
 | `HTTP_TIMEOUT` | Таймаут HTTP (сек) | `60` |
+| `OLLAMA_TIMEOUT` | Таймаут Ollama (сек) | `180` |
+| `RATES_API_URL` | API справочных курсов (MCP) | `https://open.er-api.com/v6/latest` |
+
+## Публикация на GitHub
+
+```powershell
+# Из корня проекта (после git init и первого коммита)
+git branch -M main
+gh repo create VPf08-MCP-Forex --public --source=. --remote=origin --push
+```
+
+**Не коммитится** (см. `.gitignore`): `.env`, `.venv/`, `logs/`, `*.db`.
+
+После клонирования на другом ПК:
+```powershell
+copy .env.example .env
+powershell -ExecutionPolicy Bypass -File setup.ps1
+```
 
 ## Бот не отвечает — что проверить
 

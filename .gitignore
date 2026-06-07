@@ -7,3 +7,7 @@ logs/
 *.log
 .idea/
 .vscode/launch.json
+
+# OS
+Thumbs.db
+.DS_Store
